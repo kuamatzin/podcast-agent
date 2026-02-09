@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-02-08
 **Total Stories:** 13
-**Completed:** 4
+**Completed:** 5
 **In Progress:** 0
 **Blocked:** 0
-**Not Started:** 9
+**Not Started:** 8
 
 ## Story Status
 
@@ -20,7 +20,7 @@
 | 07 | CLI Interface (Text-Only MVP) | 🔴 Not Started | 03, 04, 05, 06 | - | - |
 | 08 | TTS Local Setup (Coqui XTTS v2) | 🟢 Completed | 01, 02 | 2026-02-08 | 2026-02-08 |
 | 09 | Audio Streaming Pipeline & Integration | 🔴 Not Started | 05, 07, 08 | - | - |
-| 10 | Web Search & Content Extraction | 🔴 Not Started | 01, 02 | - | - |
+| 10 | Web Search & Content Extraction | 🟢 Completed | 01, 02 | 2026-02-08 | 2026-02-08 |
 | 11 | Context Expansion System | 🔴 Not Started | 05, 10 | - | - |
 | 12 | Character Auto-Creator | 🔴 Not Started | 03, 10 | - | - |
 | 13 | End-to-End Testing & Polish | 🔴 Not Started | 07, 09, 11, 12 | - | - |
@@ -37,7 +37,7 @@
 |-------|---------|--------|--------|
 | Phase 1: Foundation (Text-Only) | 01-07 | Functional text conversations | 🟡 In Progress |
 | Phase 2: Audio (TTS Integration) | 08-09 | Audio generation & playback | 🟡 In Progress |
-| Phase 3: Research (Auto Context) | 10-12 | Web research & character creation | 🔴 Not Started |
+| Phase 3: Research (Auto Context) | 10-12 | Web research & character creation | 🟡 In Progress |
 | Phase 4: Polish (E2E & UX) | 13 | Production-ready system | 🔴 Not Started |
 
 ## Technical Decisions
@@ -181,13 +181,21 @@ All source files use `require`/`import` with CommonJS resolution. Future stories
 
 ### Story 10: Web Search & Content Extraction
 
-**Status:** 🔴 Not Started
-**Started:** -
-**Completed:** -
+**Status:** 🟢 Completed
+**Started:** 2026-02-08
+**Completed:** 2026-02-08
 **Dependencies:** Stories 01, 02
 **Notes:**
 
-[Implementation notes will be added as story is completed]
+- Installed new dependencies: axios (HTTP client), cheerio (HTML parsing), turndown (HTML-to-Markdown), @types/turndown, @types/cheerio
+- Created `src/services/research/WebSearchClient.ts` - Brave Web Search API client; initializes with BRAVE_SEARCH_API_KEY from config; `search()` calls GET /res/v1/web/search with proper headers and params, parses url/title/description/age from web.results; `searchMultiple()` executes queries sequentially with 500ms delay for rate limit compliance; handles 429/401/403/network errors gracefully (warns, returns empty array, never crashes)
+- Created `src/services/research/ContentExtractor.ts` - fetches web pages with 10s timeout and User-Agent; parses HTML with cheerio, removes scripts/styles/nav/footer/ads/sidebars; extracts main content from `<main>`, `<article>`, or `[role="main"]`; converts to clean Markdown via Turndown; limits to 5000 words max; `extractRelevantInfo()` uses Claude Sonnet (claude-sonnet-4-5-20250929) to filter content for historically relevant facts in Spanish; graceful fallback when API key is missing
+- Created `src/services/research/SourceValidator.ts` - `isReliableSource()` checks against whitelist (wikipedia, britannica, jstor, archive.org, .edu, .gob.mx, biography.com, bbc.com, history.com) and blacklist (social media, forums, commercial); `classifySource()` returns type (wikipedia/encyclopedia/academic/government/news/other); `scoreReliability()` returns high/medium/low based on domain category
+- Created `src/services/research/ResearchCache.ts` - file-system cache in cache/research-cache/; cache key = `{characterId}-{md5(sorted topics)}`; 30-day default expiration; `get()` checks expiration and updates hit_count/last_used on hit; `set()` writes entry with metadata; `clear()` supports all-cache or character-specific clearing
+- Created `src/services/research/index.ts` barrel export for all research services and types
+- Created `tests/unit/research.test.ts` with 59 tests covering: WebSearchClient (API responses, missing key, empty response, error handling, multiple queries), ContentExtractor (HTML parsing with script/ad removal, 404/timeout handling, 5000 word limit, Claude extraction, missing API key fallback), SourceValidator (17 isReliableSource tests, 9 classifySource tests, 10 scoreReliability tests), ResearchCache (store/retrieve, expiration, hit counting, topic-order-independent keys, clear all/per-character, multi-character isolation)
+- All external API calls (Brave Search, HTTP fetches, Claude) are fully mocked in tests
+- TypeScript compiles cleanly (no new errors); all 59 tests pass
 
 ### Story 11: Context Expansion System
 
