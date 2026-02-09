@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-02-08
 **Total Stories:** 13
-**Completed:** 2
+**Completed:** 3
 **In Progress:** 0
 **Blocked:** 0
-**Not Started:** 11
+**Not Started:** 10
 
 ## Story Status
 
@@ -13,7 +13,7 @@
 |---|-------|--------|--------------|---------|-----------|
 | 01 | Project Setup & Infrastructure | 🟢 Completed | - | 2026-02-08 | 2026-02-08 |
 | 02 | TypeScript Type Definitions | 🟢 Completed | 01 | 2026-02-08 | 2026-02-08 |
-| 03 | Character System Core | 🔴 Not Started | 01, 02 | - | - |
+| 03 | Character System Core | 🟢 Completed | 01, 02 | 2026-02-08 | 2026-02-08 |
 | 04 | Base Character Data (Zapata, Curie, Tesla) | 🔴 Not Started | 02, 03 | - | - |
 | 05 | Claude API Integration & Conversation Engine | 🔴 Not Started | 01, 02, 03 | - | - |
 | 06 | Session Management | 🔴 Not Started | 01, 02, 05 | - | - |
@@ -96,13 +96,20 @@ All source files use `require`/`import` with CommonJS resolution. Future stories
 
 ### Story 03: Character System Core
 
-**Status:** 🔴 Not Started
-**Started:** -
-**Completed:** -
+**Status:** 🟢 Completed
+**Started:** 2026-02-08
+**Completed:** 2026-02-08
 **Dependencies:** Stories 01, 02
 **Notes:**
 
-[Implementation notes will be added as story is completed]
+- Created `src/core/character/Character.ts` - loads metadata.json, personality.json, voice_config.json from character directory with Zod validation; reads all .md files from context/ recursively; builds system prompts from personality template + context + standard instructions + optional expanded research context
+- Created `src/core/character/CharacterManager.ts` - scans characters root directory, lists valid characters with metadata summaries, loads individual Character instances, checks character existence; gracefully skips directories with missing/invalid metadata
+- Created `src/core/character/CharacterValidator.ts` - validates minimum 3000 words of context, required sections (biografia, logros, personalidad), valid date ranges (birth < death), non-empty system_prompt_template; returns structured ValidationResult with error/warning counts
+- Created `src/core/character/index.ts` barrel export for Character, CharacterManager, CharacterValidator and their types
+- Created `jest.config.ts` with ts-jest preset, node environment, and path alias support
+- Created `tests/unit/character.test.ts` with 25 unit tests covering: loading valid characters, graceful failures on missing/invalid files, context loading order, nested context subdirectories, system prompt building with/without expanded context, CharacterManager listing/loading/existence checking, and CharacterValidator accept/reject scenarios
+- `npx tsc --noEmit` passes with zero errors
+- All 25 tests pass
 
 ### Story 04: Base Character Data (Zapata, Curie, Tesla)
 
