@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-02-08
 **Total Stories:** 13
-**Completed:** 3
+**Completed:** 4
 **In Progress:** 0
 **Blocked:** 0
-**Not Started:** 10
+**Not Started:** 9
 
 ## Story Status
 
@@ -18,7 +18,7 @@
 | 05 | Claude API Integration & Conversation Engine | 🔴 Not Started | 01, 02, 03 | - | - |
 | 06 | Session Management | 🔴 Not Started | 01, 02, 05 | - | - |
 | 07 | CLI Interface (Text-Only MVP) | 🔴 Not Started | 03, 04, 05, 06 | - | - |
-| 08 | TTS Local Setup (Coqui XTTS v2) | 🔴 Not Started | 01, 02 | - | - |
+| 08 | TTS Local Setup (Coqui XTTS v2) | 🟢 Completed | 01, 02 | 2026-02-08 | 2026-02-08 |
 | 09 | Audio Streaming Pipeline & Integration | 🔴 Not Started | 05, 07, 08 | - | - |
 | 10 | Web Search & Content Extraction | 🔴 Not Started | 01, 02 | - | - |
 | 11 | Context Expansion System | 🔴 Not Started | 05, 10 | - | - |
@@ -36,7 +36,7 @@
 | Phase | Stories | Target | Status |
 |-------|---------|--------|--------|
 | Phase 1: Foundation (Text-Only) | 01-07 | Functional text conversations | 🟡 In Progress |
-| Phase 2: Audio (TTS Integration) | 08-09 | Audio generation & playback | 🔴 Not Started |
+| Phase 2: Audio (TTS Integration) | 08-09 | Audio generation & playback | 🟡 In Progress |
 | Phase 3: Research (Auto Context) | 10-12 | Web research & character creation | 🔴 Not Started |
 | Phase 4: Polish (E2E & UX) | 13 | Production-ready system | 🔴 Not Started |
 
@@ -153,13 +153,21 @@ All source files use `require`/`import` with CommonJS resolution. Future stories
 
 ### Story 08: TTS Local Setup (Coqui XTTS v2)
 
-**Status:** 🔴 Not Started
-**Started:** -
-**Completed:** -
+**Status:** 🟢 Completed
+**Started:** 2026-02-08
+**Completed:** 2026-02-08
 **Dependencies:** Stories 01, 02
 **Notes:**
 
-[Implementation notes will be added as story is completed]
+- Created `tts-server/server.py` - Flask server exposing Coqui XTTS v2 model with endpoints: GET /health (status, device, model, readiness), POST /synthesize (text-to-speech returning WAV bytes), POST /compute-embedding (pre-compute and cache speaker embeddings). Auto-detects CUDA GPU. Thread-safe with model lock and embedding cache.
+- Created `tts-server/requirements.txt` with TTS, Flask, Flask-CORS, torch, torchaudio dependencies
+- Created `tts-server/setup.sh` - automated setup script that creates Python venv, installs deps, and prints startup instructions (chmod +x)
+- Created `src/services/tts/LocalTTS.ts` - TypeScript wrapper class for the TTS server; uses Node.js built-in fetch (no axios needed with Node 20+); health check (3s timeout), synthesize (30s timeout); graceful degradation when server is down (returns null, logs warning, never crashes)
+- Created `src/services/tts/AudioConverter.ts` - WAV-to-MP3 conversion using child_process.execFile with ffmpeg; falls back to saving as .wav with a warning if ffmpeg is not available
+- Created `src/services/tts/index.ts` barrel export for LocalTTS, DeviceInfo, AudioConverter
+- Created `voice-samples/README.md` documenting required WAV format (16kHz+, 6-30s, clean speech), naming convention, and XTTS default speaker fallback
+- Created `tests/unit/tts.test.ts` with 18 tests covering: health check success/failure/unreachable, initialize with ready/not-ready/unreachable states, getDeviceInfo, synthesize request format/success/error/unreachable/timeout, constructor URL configuration, ffmpeg availability detection, WAV fallback when ffmpeg missing
+- TypeScript compiles cleanly (no new errors); all 18 tests pass
 
 ### Story 09: Audio Streaming Pipeline & Integration
 
