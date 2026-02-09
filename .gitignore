@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+
+# Models (large binary files)
+models/
+
+# Session data (user-generated)
+sessions/
+
+# Cache
+cache/
+
+# Audio files
+*.mp3
+*.wav
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Coverage
+coverage/
+
+# Logs
+*.log
+npm-debug.log*

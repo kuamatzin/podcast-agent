@@ -1,17 +1,17 @@
 # Story Progress Tracking - Sistema de Conversaciones Históricas Interactivas
 
-**Last Updated:** 2026-02-08 10:00 PM
+**Last Updated:** 2026-02-08
 **Total Stories:** 13
-**Completed:** 0
+**Completed:** 1
 **In Progress:** 0
 **Blocked:** 0
-**Not Started:** 13
+**Not Started:** 12
 
 ## Story Status
 
 | # | Story | Status | Dependencies | Started | Completed |
 |---|-------|--------|--------------|---------|-----------|
-| 01 | Project Setup & Infrastructure | 🔴 Not Started | - | - | - |
+| 01 | Project Setup & Infrastructure | 🟢 Completed | - | 2026-02-08 | 2026-02-08 |
 | 02 | TypeScript Type Definitions | 🔴 Not Started | 01 | - | - |
 | 03 | Character System Core | 🔴 Not Started | 01, 02 | - | - |
 | 04 | Base Character Data (Zapata, Curie, Tesla) | 🔴 Not Started | 02, 03 | - | - |
@@ -35,7 +35,7 @@
 
 | Phase | Stories | Target | Status |
 |-------|---------|--------|--------|
-| Phase 1: Foundation (Text-Only) | 01-07 | Functional text conversations | 🔴 Not Started |
+| Phase 1: Foundation (Text-Only) | 01-07 | Functional text conversations | 🟡 In Progress |
 | Phase 2: Audio (TTS Integration) | 08-09 | Audio generation & playback | 🔴 Not Started |
 | Phase 3: Research (Auto Context) | 10-12 | Web research & character creation | 🔴 Not Started |
 | Phase 4: Polish (E2E & UX) | 13 | Production-ready system | 🔴 Not Started |
@@ -44,28 +44,37 @@
 
 *Document architectural decisions made during implementation. This helps maintain consistency across stories.*
 
-### Decision #01: [Pending]
+### Decision #01: CommonJS module system with chalk@4 and ora@5
 
-**Story:** -
-**Date:** -
-**Context:** -
+**Story:** 01
+**Date:** 2026-02-08
+**Context:** chalk v5+ and ora v8+ are ESM-only. The project uses CommonJS for broader compatibility with Node.js tooling (ts-node, jest).
 
 **Decision:**
--
+Use chalk@4.x and ora@5.x to maintain CommonJS compatibility throughout the project.
 
 **Impact:**
--
+All source files use `require`/`import` with CommonJS resolution. Future stories must avoid ESM-only package versions.
 
 ## Implementation Notes
 
 ### Story 01: Project Setup & Infrastructure
 
-**Status:** 🔴 Not Started
-**Started:** -
-**Completed:** -
+**Status:** 🟢 Completed
+**Started:** 2026-02-08
+**Completed:** 2026-02-08
 **Notes:**
 
-[Implementation notes will be added as story is completed]
+- Initialized package.json with all dependencies (chalk@4, ora@5 for CJS compat)
+- Configured TypeScript (ES2022 target, commonjs module, strict mode, path aliases)
+- Set up ESLint with @typescript-eslint and Prettier
+- Created full directory structure: src/{cli,core,services,types,utils}, characters/, sessions/, cache/, models/, voice-samples/, tests/{unit,integration,e2e}
+- Created .env.example with ANTHROPIC_API_KEY, BRAVE_SEARCH_API_KEY, LOG_LEVEL, TTS_SERVER_URL, NODE_ENV
+- Implemented src/utils/config.ts with zod validation (warns on missing keys, does not crash)
+- Implemented src/utils/logger.ts with chalk-based log levels (debug/info/warn/error) and timestamps
+- Implemented src/utils/fileSystem.ts with readJSON, writeJSON, ensureDirectory, listFiles, fileExists helpers
+- Created .gitignore excluding node_modules, dist, .env, models/, sessions/, cache/, *.mp3, *.wav
+- `npm install` and `npx tsc --noEmit` both pass with zero errors
 
 ### Story 02: TypeScript Type Definitions
 
