@@ -1,10 +1,11 @@
 import type { Character } from '../character/Character';
-import type { Message, AnachronismResult } from '../../types';
+import type { Message, AnachronismResult, ConversationContext, ExpandedContext } from '../../types';
 import type { StreamChunk } from '../../services/claude/StreamProcessor';
 import { ClaudeClient } from '../../services/claude/ClaudeClient';
 import { StreamProcessor } from '../../services/claude/StreamProcessor';
 import { AnachronismDetector } from './AnachronismDetector';
 import { ResponseGenerator } from './ResponseGenerator';
+import type { ContextExpander } from './ContextExpander';
 import { logger } from '../../utils/logger';
 
 // ---------------------------------------------------------------------------
@@ -15,6 +16,8 @@ import { logger } from '../../utils/logger';
 export interface ConversationEngineConfig {
   /** Maximum tokens per response. Default: 1024. */
   maxTokens?: number;
+  /** Optional context expander for automatic knowledge gap detection. */
+  contextExpander?: ContextExpander;
 }
 
 /** Metadata returned alongside a completed response. */
@@ -23,6 +26,7 @@ export interface ResponseMetadata {
   latency_ms: number;
   anachronism: AnachronismResult | null;
   sentenceCount: number;
+  contextExpansion?: ExpandedContext;
 }
 
 /** A chunk yielded by the conversation engine during response generation. */
@@ -49,6 +53,7 @@ export class ConversationEngine {
   private streamProcessor: StreamProcessor;
   private anachronismDetector: AnachronismDetector;
   private responseGenerator: ResponseGenerator;
+  private contextExpander: ContextExpander | undefined;
   private maxTokens: number;
   private history: Message[] = [];
 
@@ -61,6 +66,7 @@ export class ConversationEngine {
     this.streamProcessor = new StreamProcessor();
     this.anachronismDetector = new AnachronismDetector();
     this.responseGenerator = new ResponseGenerator();
+    this.contextExpander = config?.contextExpander;
     this.maxTokens = config?.maxTokens ?? 1024;
   }
 
@@ -155,8 +161,38 @@ export class ConversationEngine {
       yield { type: 'anachronism', result: anachronism };
     }
 
+    // 1b. Attempt automatic context expansion if a ContextExpander is available
+    //     and no expandedContext was explicitly provided.
+    let contextExpansion: ExpandedContext | undefined;
+    let effectiveExpandedContext = expandedContext;
+
+    if (this.contextExpander && !expandedContext) {
+      try {
+        const conversationContext: ConversationContext = {
+          character,
+          history: [...this.history],
+          availableContext: character.contextContent ? [character.contextContent] : [],
+          researchCache: new Map(),
+        };
+
+        contextExpansion = await this.contextExpander.detectAndExpand(
+          userMessage,
+          conversationContext,
+        );
+
+        if (contextExpansion.needsExpansion && contextExpansion.additionalContext) {
+          effectiveExpandedContext = contextExpansion.additionalContext;
+          logger.debug(
+            `Context expanded via ${contextExpansion.source} (${contextExpansion.sources?.length ?? 0} sources)`,
+          );
+        }
+      } catch (error) {
+        logger.error('Context expansion failed, continuing without expansion:', error);
+      }
+    }
+
     // 2. Build system prompt.
-    const systemPrompt = this.responseGenerator.buildSystemPrompt(character, expandedContext);
+    const systemPrompt = this.responseGenerator.buildSystemPrompt(character, effectiveExpandedContext);
 
     // 3. Build the message to send.
     let messageContent = userMessage;
@@ -208,6 +244,7 @@ export class ConversationEngine {
         latency_ms: latency,
         anachronism,
         sentenceCount,
+        contextExpansion,
       },
     };
   }
