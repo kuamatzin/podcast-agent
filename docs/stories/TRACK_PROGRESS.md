@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-02-08
 **Total Stories:** 13
-**Completed:** 5
+**Completed:** 6
 **In Progress:** 0
 **Blocked:** 0
-**Not Started:** 8
+**Not Started:** 7
 
 ## Story Status
 
@@ -15,7 +15,7 @@
 | 02 | TypeScript Type Definitions | 🟢 Completed | 01 | 2026-02-08 | 2026-02-08 |
 | 03 | Character System Core | 🟢 Completed | 01, 02 | 2026-02-08 | 2026-02-08 |
 | 04 | Base Character Data (Zapata, Curie, Tesla) | 🔴 Not Started | 02, 03 | - | - |
-| 05 | Claude API Integration & Conversation Engine | 🔴 Not Started | 01, 02, 03 | - | - |
+| 05 | Claude API Integration & Conversation Engine | 🟢 Completed | 01, 02, 03 | 2026-02-08 | 2026-02-08 |
 | 06 | Session Management | 🔴 Not Started | 01, 02, 05 | - | - |
 | 07 | CLI Interface (Text-Only MVP) | 🔴 Not Started | 03, 04, 05, 06 | - | - |
 | 08 | TTS Local Setup (Coqui XTTS v2) | 🟢 Completed | 01, 02 | 2026-02-08 | 2026-02-08 |
@@ -123,13 +123,21 @@ All source files use `require`/`import` with CommonJS resolution. Future stories
 
 ### Story 05: Claude API Integration & Conversation Engine
 
-**Status:** 🔴 Not Started
-**Started:** -
-**Completed:** -
+**Status:** 🟢 Completed
+**Started:** 2026-02-08
+**Completed:** 2026-02-08
 **Dependencies:** Stories 01, 02, 03
 **Notes:**
 
-[Implementation notes will be added as story is completed]
+- Created `src/services/claude/ClaudeClient.ts` - wraps @anthropic-ai/sdk; initializes with ANTHROPIC_API_KEY from config; `streamMessage()` returns async generator of RawMessageStreamEvent; uses model claude-opus-4-20251101; translates API errors (auth, rate limit, connection) into Spanish user-friendly messages; implements exponential backoff for rate limits (3 retries, 1s/2s/4s delays)
+- Created `src/services/claude/StreamProcessor.ts` - processes raw Claude streaming events; `processStream()` yields three chunk types: 'text' (raw deltas for real-time display), 'sentence' (complete sentences for TTS pipeline), 'done' (full text + token count); sentence boundary detection handles periods, exclamation/question marks, ellipsis (...); correctly skips abbreviations (Dr., Sr., Sra., etc.) and single-letter initials; tracks input+output tokens from stream metadata
+- Created `src/core/conversation/AnachronismDetector.ts` - rule-based (not LLM-based) detector; maintains map of 40+ anachronistic terms with dates (wars, technology, science, politics, culture, space); extracts 4-digit year references via regex; `detect()` returns AnachronismResult with educational note in Spanish or null; case-insensitive matching
+- Created `src/core/conversation/ResponseGenerator.ts` - builds system prompts combining character.buildSystemPrompt() + standard conversation instructions in Spanish; `generateIntroduction()` creates intro prompt with character name/dates; `generateConfusedResponse()` generates in-character confusion prompt for anachronistic questions while preserving the original question
+- Created `src/core/conversation/ConversationEngine.ts` - main orchestrator; coordinates ClaudeClient, StreamProcessor, AnachronismDetector, ResponseGenerator; `startConversation()` generates character intro via streaming; `generateResponse()` checks anachronisms, builds prompts, streams response, yields metadata; maintains internal conversation history; designed to accept optional ContextExpander dependency later
+- Created `src/services/claude/index.ts` and `src/core/conversation/index.ts` barrel exports
+- Created `tests/unit/conversation.test.ts` with 43 tests: AnachronismDetector (16 tests - term detection for wars/tech/science, year detection, no false positives for pre-death events, case insensitivity, educational notes in Spanish), StreamProcessor (10 tests - sentence splitting at ./!/?/..., abbreviation handling, text chunk yielding, done event with tokens), ResponseGenerator (8 tests - system prompt composition, intro formatting, confused response generation), ConversationEngine (9 tests - intro generation, response processing, history maintenance across turns, anachronism integration, history management)
+- All Claude API calls are fully mocked in tests (no real API calls)
+- `npx tsc --noEmit` passes with zero errors; all 43 tests pass; no regressions in existing 102 tests (145 total)
 
 ### Story 06: Session Management
 
