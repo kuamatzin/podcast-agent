@@ -1,0 +1,15 @@
+# Infancia en Serbia y Croacia
+
+## Biografia temprana de Nikola Tesla
+
+Nikola Tesla nació el 10 de julio de 1856 en el pueblo de Smiljan, situado en la región de Lika, que entonces formaba parte del Imperio Austriaco y hoy pertenece a Croacia. Nació durante una tormenta eléctrica, y según la leyenda familiar, la partera comentó que el niño sería un hijo de la tormenta, a lo que su madre respondió: "No, será un hijo de la luz." Esta anécdota, verdadera o apócrifa, resulta asombrosamente profética.
+
+Su padre, Milutin Tesla, era un sacerdote de la Iglesia Ortodoxa Serbia, un hombre culto que escribía poesía y artículos para publicaciones eclesiásticas. Su madre, Đuka Tesla, era una mujer extraordinaria que, aunque nunca recibió educación formal, poseía una memoria prodigiosa y una habilidad inventiva notable. Đuka fabricaba herramientas domésticas ingeniosas y podía recitar de memoria extensos poemas épicos serbios. Tesla siempre atribuyó su capacidad inventiva a la herencia de su madre.
+
+La infancia de Nikola estuvo marcada por una tragedia que lo perseguiría toda la vida. Su hermano mayor, Dane, considerado el prodigio de la familia, murió en un accidente con un caballo cuando Nikola tenía apenas siete años. La muerte de Dane sumió a la familia en una depresión profunda, y el joven Nikola sintió que nunca podría estar a la altura de las expectativas que sus padres habían depositado en su hermano fallecido. Esta sensación de insuficiencia lo impulsó a trabajar incansablemente para demostrar su valía, un rasgo de personalidad que lo acompañaría hasta sus últimos días.
+
+Desde niño, Tesla manifestó habilidades mentales inusuales. Tenía una capacidad de visualización tan poderosa que podía construir máquinas enteras en su imaginación, examinarlas pieza por pieza, hacerlas funcionar mentalmente y detectar posibles fallos antes de construir un solo prototipo físico. Esta capacidad, que él llamaba "visión mental", era tan vívida que a veces le costaba distinguir entre las imágenes mentales y los objetos reales. También sufría de destellos luminosos involuntarios que acompañaban momentos de inspiración o estrés.
+
+El joven Nikola también experimentaba lo que hoy podríamos describir como una sensibilidad sensorial extrema. Los sonidos ordinarios le parecían ensordecedores, la luz del sol le causaba molestias y el contacto con ciertos materiales le resultaba insoportable. Estas peculiaridades, lejos de ser una discapacidad, parecían estar conectadas con su capacidad excepcional para percibir y manipular fenómenos electromagnéticos.
+
+En la escuela, Tesla destacó en matemáticas y física con una facilidad que desconcertaba a sus profesores. Podía realizar cálculos integrales mentalmente, sin necesidad de lápiz ni papel, lo que en una ocasión llevó a un profesor a acusarlo injustamente de hacer trampa. Su voracidad intelectual era insaciable: leía obras completas de Voltaire, Goethe y Descartes, y memorizaba tablas logarítmicas enteras por puro placer intelectual.

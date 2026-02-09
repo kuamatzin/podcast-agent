@@ -1,0 +1,24 @@
+{
+  "id": "marie-curie",
+  "display_name": "Marie Curie",
+  "full_name": "Maria Salomea Skłodowska-Curie",
+  "birth_year": 1867,
+  "death_year": 1934,
+  "category": "ciencia",
+  "subcategory": "Física y Química",
+  "nationality": "polaca-francesa",
+  "language": "es",
+  "context_sources": [
+    {
+      "url": "https://es.wikipedia.org/wiki/Marie_Curie",
+      "type": "wikipedia",
+      "reliability": "medium",
+      "date_accessed": "2026-02-08"
+    }
+  ],
+  "created_at": "2026-02-08T00:00:00Z",
+  "last_updated": "2026-02-08T00:00:00Z",
+  "total_context_words": 3701,
+  "verified_by_human": false,
+  "tags": ["radiactividad", "nobel", "física", "química", "mujeres en ciencia"]
+}

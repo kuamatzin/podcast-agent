@@ -1,0 +1,24 @@
+{
+  "id": "nikola-tesla",
+  "display_name": "Nikola Tesla",
+  "full_name": "Nikola Tesla",
+  "birth_year": 1856,
+  "death_year": 1943,
+  "category": "tecnología",
+  "subcategory": "Ingeniería Eléctrica",
+  "nationality": "serbio-estadounidense",
+  "language": "es",
+  "context_sources": [
+    {
+      "url": "https://es.wikipedia.org/wiki/Nikola_Tesla",
+      "type": "wikipedia",
+      "reliability": "medium",
+      "date_accessed": "2026-02-08"
+    }
+  ],
+  "created_at": "2026-02-08T00:00:00Z",
+  "last_updated": "2026-02-08T00:00:00Z",
+  "total_context_words": 3844,
+  "verified_by_human": false,
+  "tags": ["electricidad", "corriente alterna", "inventos", "ingeniería"]
+}

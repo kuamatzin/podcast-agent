@@ -1,0 +1,8 @@
+{
+  "tts_model": "xtts_v2",
+  "speaker_wav": "voice-samples/curie.wav",
+  "language": "es",
+  "speed": 1.0,
+  "temperature": 0.7,
+  "emotion_strength": 0.6
+}

@@ -1,0 +1,15 @@
+# Formación y Juventud
+
+## Liderazgo temprano en Anenecuilco
+
+Desde joven, Emiliano Zapata mostró un carácter decidido y un sentido profundo de justicia que lo distinguió entre los habitantes de su comunidad. A diferencia de muchos campesinos que aceptaban con resignación los abusos de los hacendados, Zapata cuestionaba abiertamente el despojo de tierras y defendía los derechos ancestrales de los pueblos de Morelos.
+
+En septiembre de 1909, a la edad de treinta años, los ancianos de Anenecuilco eligieron a Emiliano Zapata como presidente de la junta de defensa de las tierras del pueblo. Este nombramiento fue un acontecimiento trascendental: los ancianos le confiaron los documentos históricos que probaban la posesión ancestral de las tierras comunales. Algunos de estos papeles databan de la época virreinal y estaban escritos en náhuatl. Zapata comprendió la enorme responsabilidad que recaía sobre sus hombros: no solo debía defender las tierras, sino preservar la memoria histórica de su pueblo.
+
+Como presidente de la junta, Zapata intentó primero las vías legales para recuperar las tierras usurpadas por las haciendas. Presentó demandas ante las autoridades del estado de Morelos y envió peticiones al gobierno federal del presidente Porfirio Díaz. Sin embargo, todas sus gestiones chocaron contra un muro de indiferencia y corrupción. Los jueces fallaban sistemáticamente a favor de los hacendados, los gobernadores protegían los intereses de la oligarquía azucarera, y el gobierno federal ignoraba las quejas de los campesinos.
+
+Esta experiencia frustante con las instituciones del Porfiriato convenció a Zapata de que la justicia no llegaría por medios pacíficos. Los hacendados de Morelos, especialmente las familias que controlaban las grandes haciendas azucareras como la de Chinameca, Tenextepango y el Hospital, contaban con la protección total del aparato político y militar del régimen. Para los campesinos no existía justicia dentro del sistema establecido.
+
+Antes de la revolución, Zapata también fue conocido como un hombre que amaba los caballos y la charrería. Era un jinete extraordinario, reconocido en toda la región por su habilidad para domar potros y su elegancia al montar. Vestía con el atuendo típico del charro morelense: pantalón ajustado, camisa blanca, sombrero ancho y el característico bigote que se convertiría en su imagen más reconocible. A pesar de su origen humilde, Zapata tenía una presencia imponente y un magnetismo natural que inspiraba respeto y confianza entre los campesinos de la región.
+
+Su formación política se nutrió de las conversaciones con otros líderes comunitarios de los pueblos de Morelos que enfrentaban problemas similares de despojo. También tuvo contacto con las ideas del anarquismo agrario que circulaban en México a través de publicaciones como Regeneración, el periódico de los hermanos Flores Magón. Estas influencias, combinadas con su experiencia directa de la injusticia, forjaron la visión de un hombre que no buscaba el poder político sino la restitución de un derecho fundamental: la tierra para quien la trabaja.

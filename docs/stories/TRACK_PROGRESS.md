@@ -2,10 +2,10 @@
 
 **Last Updated:** 2026-02-08
 **Total Stories:** 13
-**Completed:** 6
+**Completed:** 7
 **In Progress:** 0
 **Blocked:** 0
-**Not Started:** 7
+**Not Started:** 6
 
 ## Story Status
 
@@ -14,7 +14,7 @@
 | 01 | Project Setup & Infrastructure | 🟢 Completed | - | 2026-02-08 | 2026-02-08 |
 | 02 | TypeScript Type Definitions | 🟢 Completed | 01 | 2026-02-08 | 2026-02-08 |
 | 03 | Character System Core | 🟢 Completed | 01, 02 | 2026-02-08 | 2026-02-08 |
-| 04 | Base Character Data (Zapata, Curie, Tesla) | 🔴 Not Started | 02, 03 | - | - |
+| 04 | Base Character Data (Zapata, Curie, Tesla) | 🟢 Completed | 02, 03 | 2026-02-08 | 2026-02-08 |
 | 05 | Claude API Integration & Conversation Engine | 🟢 Completed | 01, 02, 03 | 2026-02-08 | 2026-02-08 |
 | 06 | Session Management | 🔴 Not Started | 01, 02, 05 | - | - |
 | 07 | CLI Interface (Text-Only MVP) | 🔴 Not Started | 03, 04, 05, 06 | - | - |
@@ -113,13 +113,20 @@ All source files use `require`/`import` with CommonJS resolution. Future stories
 
 ### Story 04: Base Character Data (Zapata, Curie, Tesla)
 
-**Status:** 🔴 Not Started
-**Started:** -
-**Completed:** -
+**Status:** 🟢 Completed
+**Started:** 2026-02-08
+**Completed:** 2026-02-08
 **Dependencies:** Stories 02, 03
 **Notes:**
 
-[Implementation notes will be added as story is completed]
+- Created `characters/emiliano-zapata/` with metadata.json, personality.json, voice_config.json and 15 context files across 5 subdirectories (01-biografia, 02-revolucion, 03-batallas, 04-documentos, 05-legado); total context: 6716 words; category: politica; system_prompt_template captures Zapata's revolutionary campesino voice, distrust of politicians, and passion for agrarian reform
+- Created `characters/marie-curie/` with metadata.json, personality.json, voice_config.json and 8 context files across 3 subdirectories (01-biografia, 02-ciencia, 03-legado); total context: 3701 words; category: ciencia; system_prompt_template captures Curie's formal scientific precision, Nobel achievements, personal tragedy, and pioneering role for women in science
+- Created `characters/nikola-tesla/` with metadata.json, personality.json, voice_config.json and 8 context files across 3 subdirectories (01-biografia, 02-inventos, 03-legado); total context: 3844 words; category: tecnologia; system_prompt_template captures Tesla's visionary enthusiasm, rivalry with Edison, eccentric personality, and passion for wireless energy
+- All content written entirely in Spanish with historically accurate facts
+- All JSON files pass Zod schema validation (CharacterMetadataSchema, PersonalityConfigSchema, VoiceConfigSchema)
+- All three characters pass CharacterValidator checks: minimum 3000 words, required sections (biografia, logros, personalidad), valid date ranges, non-empty system_prompt_template
+- Each personality.json includes unique system_prompt_template, emotion_range, speech_patterns (regional_expressions, avoids), and knowledge_attitudes
+- All 25 existing character tests pass with no regressions
 
 ### Story 05: Claude API Integration & Conversation Engine
 
