@@ -6,6 +6,7 @@ import type { ConversationSession } from '../core/session';
 import type { ConversationEngine } from '../core/conversation';
 import type { SessionManager } from '../core/session';
 import type { ConversationTurn, TurnMetadata } from '../types';
+import type { AudioManager } from '../services/tts/AudioManager';
 import { logger } from '../utils/logger';
 import {
   displayUserPrompt,
@@ -49,6 +50,7 @@ export async function startConversationLoop(
   engine: ConversationEngine,
   sessionManager: SessionManager,
   options: ConversationLoopOptions,
+  audioManager?: AudioManager,
 ): Promise<void> {
   audioEnabled = !options.noAudio;
 
@@ -101,6 +103,9 @@ export async function startConversationLoop(
 
     switch (command) {
       case '/pausar': {
+        if (audioManager) {
+          audioManager.cleanup();
+        }
         session.pause();
         await sessionManager.saveSession(session);
         console.log('');
@@ -112,6 +117,9 @@ export async function startConversationLoop(
       }
 
       case '/terminar': {
+        if (audioManager) {
+          audioManager.cleanup();
+        }
         session.complete();
         await sessionManager.saveSession(session);
 
@@ -154,12 +162,19 @@ export async function startConversationLoop(
         const arg = parts[1]?.toLowerCase();
         if (arg === 'on') {
           audioEnabled = true;
+          if (audioManager) {
+            audioManager.enable();
+          }
           displaySubtle('Audio activado');
         } else if (arg === 'off') {
           audioEnabled = false;
+          if (audioManager) {
+            audioManager.disable();
+          }
           displaySubtle('Audio desactivado');
         } else {
-          displaySubtle(`Audio: ${audioEnabled ? 'activado' : 'desactivado'}`);
+          const managerStatus = audioManager ? audioManager.isEnabled() : false;
+          displaySubtle(`Audio: ${audioEnabled && managerStatus ? 'activado' : 'desactivado'}`);
           displaySubtle('Uso: /audio on|off');
         }
         return true;
@@ -187,6 +202,7 @@ export async function startConversationLoop(
       let introTokens = 0;
       let introLatency = 0;
       let introSentences = 0;
+      const introAudioFiles: string[] = [];
 
       for await (const chunk of engine.startConversation(character)) {
         if (chunk.type === 'text') {
@@ -194,6 +210,28 @@ export async function startConversationLoop(
         } else if (chunk.type === 'sentence') {
           // Sentence boundary reached
           introSentences++;
+
+          // Trigger audio synthesis in parallel (non-blocking)
+          if (audioManager && audioManager.isEnabled()) {
+            const sentenceText = chunk.content;
+            const sentenceIdx = introSentences - 1;
+            audioManager
+              .processSentence(
+                sentenceText,
+                character.voiceConfig,
+                session.id,
+                turnNumber + 1,
+                sentenceIdx,
+              )
+              .then((filePath) => {
+                if (filePath) {
+                  introAudioFiles.push(filePath);
+                }
+              })
+              .catch(() => {
+                // Audio failure is non-fatal
+              });
+          }
         } else if (chunk.type === 'done') {
           introFullText = chunk.fullText;
           introTokens = chunk.tokens;
@@ -210,6 +248,7 @@ export async function startConversationLoop(
         speaker: character.metadata.id,
         text: introFullText,
         timestamp: new Date().toISOString(),
+        audio_files: introAudioFiles.length > 0 ? introAudioFiles : undefined,
         metadata: {
           tokens: introTokens,
           latency_ms: introLatency,
@@ -270,6 +309,9 @@ export async function startConversationLoop(
       }
     }
 
+    if (audioManager) {
+      audioManager.cleanup();
+    }
     rl.close();
     process.exit(0);
   });
@@ -298,6 +340,10 @@ export async function startConversationLoop(
       }
     } catch (error) {
       logger.error('Error on close:', error);
+    }
+
+    if (audioManager) {
+      audioManager.cleanup();
     }
   });
 
@@ -353,12 +399,36 @@ export async function startConversationLoop(
       let responseTokens = 0;
       let responseLatency = 0;
       let responseSentences = 0;
+      const responseAudioFiles: string[] = [];
 
       for await (const chunk of engine.generateResponse(trimmedInput, character)) {
         if (chunk.type === 'text') {
           process.stdout.write(chunk.content);
         } else if (chunk.type === 'sentence') {
           responseSentences++;
+
+          // Trigger audio synthesis in parallel (non-blocking)
+          if (audioManager && audioManager.isEnabled()) {
+            const sentenceText = chunk.content;
+            const sentenceIdx = responseSentences - 1;
+            displaySubtle('[Audio reproduciendose...]');
+            audioManager
+              .processSentence(
+                sentenceText,
+                character.voiceConfig,
+                session.id,
+                turnNumber + 1,
+                sentenceIdx,
+              )
+              .then((filePath) => {
+                if (filePath) {
+                  responseAudioFiles.push(filePath);
+                }
+              })
+              .catch(() => {
+                // Audio failure is non-fatal
+              });
+          }
         } else if (chunk.type === 'anachronism') {
           console.log(chalk.yellow(`\n[Nota: ${chunk.result.educationalNote}]`));
           process.stdout.write(`${chalk.bold.cyan(character.display_name + ':')} `);
@@ -384,6 +454,7 @@ export async function startConversationLoop(
         speaker: character.metadata.id,
         text: responseFullText,
         timestamp: new Date().toISOString(),
+        audio_files: responseAudioFiles.length > 0 ? responseAudioFiles : undefined,
         metadata: assistantMetadata,
       };
       session.addTurn(assistantTurn);
