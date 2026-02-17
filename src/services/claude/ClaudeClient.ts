@@ -17,6 +17,26 @@ export interface StreamMessageParams {
 /** The default model used for all conversations. */
 const DEFAULT_MODEL = 'claude-opus-4-20251101';
 
+/** Resolves SDK configuration from environment or constructor args. */
+function resolveClientConfig(apiKey?: string): { apiKey: string; baseURL?: string } {
+  // ANTHROPIC_AUTH_TOKEN + ANTHROPIC_BASE_URL = proxy mode (e.g., GLM via z.ai)
+  const authToken = config.ANTHROPIC_AUTH_TOKEN ?? process.env.ANTHROPIC_AUTH_TOKEN;
+  const baseURL = config.ANTHROPIC_BASE_URL ?? process.env.ANTHROPIC_BASE_URL;
+
+  if (authToken && baseURL) {
+    return { apiKey: authToken, baseURL };
+  }
+
+  const key = apiKey ?? config.ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY;
+  if (!key) {
+    throw new Error(
+      'ANTHROPIC_API_KEY no esta configurada. Agrega la clave en el archivo .env o pasala al constructor.',
+    );
+  }
+
+  return baseURL ? { apiKey: key, baseURL } : { apiKey: key };
+}
+
 /** Maximum number of retries for rate-limited requests. */
 const MAX_RETRIES = 3;
 
@@ -37,15 +57,10 @@ export class ClaudeClient {
   private model: string;
 
   constructor(apiKey?: string, model?: string) {
-    const key = apiKey ?? config.ANTHROPIC_API_KEY;
-    if (!key) {
-      throw new Error(
-        'ANTHROPIC_API_KEY no esta configurada. Agrega la clave en el archivo .env o pasala al constructor.',
-      );
-    }
-    this.client = new Anthropic({ apiKey: key });
-    this.model = model ?? DEFAULT_MODEL;
-    logger.debug(`ClaudeClient initialised with model ${this.model}`);
+    const clientConfig = resolveClientConfig(apiKey);
+    this.client = new Anthropic(clientConfig);
+    this.model = model ?? config.ANTHROPIC_MODEL ?? DEFAULT_MODEL;
+    logger.debug(`ClaudeClient initialised with model ${this.model}${clientConfig.baseURL ? ` via ${clientConfig.baseURL}` : ''}`);
   }
 
   // -------------------------------------------------------------------------

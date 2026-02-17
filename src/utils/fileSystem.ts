@@ -89,5 +89,5 @@ export async function fileExists(filePath: string): Promise<boolean> {
  * Returns the absolute path to the project root directory.
  */
 export function getProjectRoot(): string {
-  return path.resolve(__dirname, '../..');
+  return process.cwd();
 }

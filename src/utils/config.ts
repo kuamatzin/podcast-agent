@@ -3,7 +3,7 @@ import { z } from 'zod';
 import path from 'path';
 
 // Load .env file from project root
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 /**
  * Zod schema for environment variable validation.
@@ -12,6 +12,9 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
  */
 const envSchema = z.object({
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  ANTHROPIC_BASE_URL: z.string().url().optional(),
+  ANTHROPIC_AUTH_TOKEN: z.string().min(1).optional(),
+  ANTHROPIC_MODEL: z.string().min(1).optional(),
   BRAVE_SEARCH_API_KEY: z.string().min(1).optional(),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
   TTS_SERVER_URL: z.string().url().default('http://localhost:8000'),
@@ -51,7 +54,10 @@ function loadConfig(): { config: EnvConfig; warnings: string[] } {
     // Ultimate fallback -- use all defaults
     return {
       config: {
-        ANTHROPIC_API_KEY: undefined,
+        ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY || undefined,
+        ANTHROPIC_BASE_URL: process.env.ANTHROPIC_BASE_URL || undefined,
+        ANTHROPIC_AUTH_TOKEN: process.env.ANTHROPIC_AUTH_TOKEN || undefined,
+        ANTHROPIC_MODEL: process.env.ANTHROPIC_MODEL || undefined,
         BRAVE_SEARCH_API_KEY: undefined,
         LOG_LEVEL: 'info',
         TTS_SERVER_URL: 'http://localhost:8000',

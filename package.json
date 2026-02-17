@@ -1,15 +1,11 @@
 {
   "name": "historical-conversations",
   "version": "1.0.0",
-  "description": "Interactive historical conversations CLI - Generate authentic dialogues between historical figures using AI",
-  "main": "dist/cli/index.js",
-  "bin": {
-    "history-chat": "dist/cli/index.js"
-  },
+  "description": "Interactive historical conversations - Dialogue with historical figures through AI",
   "scripts": {
-    "build": "tsc",
-    "dev": "ts-node src/cli/index.ts",
-    "start": "node dist/cli/index.js",
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "eslint 'src/**/*.ts' 'tests/**/*.ts'",
@@ -21,7 +17,7 @@
   "keywords": [
     "historical",
     "conversations",
-    "cli",
+    "nextjs",
     "ai",
     "claude",
     "tts"
@@ -30,21 +26,25 @@
   "license": "ISC",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
+    "@tailwindcss/postcss": "^4.1.18",
     "axios": "^1.13.5",
     "chalk": "^4.1.2",
     "cheerio": "^1.2.0",
-    "commander": "^12.1.0",
     "dotenv": "^16.4.7",
-    "inquirer": "^8.2.6",
-    "ora": "^5.4.1",
+    "next": "^16.1.6",
+    "postcss": "^8.5.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "^4.1.18",
     "turndown": "^7.2.2",
     "zod": "^3.24.1"
   },
   "devDependencies": {
     "@types/cheerio": "^0.22.35",
-    "@types/inquirer": "^8.2.10",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.10.5",
+    "@types/react": "^19.2.13",
+    "@types/react-dom": "^19.2.3",
     "@types/turndown": "^5.0.6",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
